@@ -1,0 +1,123 @@
+// .auth{
+//     display: flex;
+//     flex-direction: column;
+//     justify-content: center;
+//     align-items: center;
+//     background-color: $primary;
+// }
+// .card{
+//     max-width: 500px;
+//     margin: 0 auto;
+// }
+
+
+
+
+$bg-dark: #0d0f14;
+$bg-dark-2: #161a24;
+$accent: #23409f;
+$accent-2: #1a6494;
+$text-light: #f4f4f8;
+$text-muted: #8b8fa3;
+$border-color: #232838;
+
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, $bg-dark-2, $bg-dark);
+  padding: 3rem 1rem;
+
+  .register-card {
+    width: 100%;
+    max-width: 480px;
+    background: linear-gradient(145deg, #161a24, #11141c);
+    border: 1px solid $border-color;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+  }
+
+ 
+
+  h2.register-title {
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: $text-light;
+    margin-bottom: 16px;
+  }
+
+  p.register-subtitle {
+    text-align: center;
+    color: $text-muted;
+    font-size: 0.92rem;
+    margin-bottom: 2rem;
+  }
+
+  .form-label {
+    color: $text-muted;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .form-control {
+    background: #0d0f14;
+    border: 1px solid $border-color;
+    color: $text-light;
+    border-radius: 10px;
+    padding: 0.65rem 1rem;
+    font-size: 0.92rem;
+
+    &:focus {
+      box-shadow: none;
+      border-color: $accent-2;
+      background: #0d0f14;
+      color: $text-light;
+    }
+
+    &::placeholder {
+      color: #5a5f73;
+    }
+  }
+
+
+
+  .btn-register-submit {
+    background: linear-gradient(90deg, $accent, $accent-2);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(24, 19, 59, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 15px rgba(52, 94, 133, 0.587);
+      color: #fff;
+    }
+  }
+
+
+
+  .login-redirect {
+    text-align: center;
+    color: $text-muted;
+    font-size: 0.9rem;
+    margin-top: 1.8rem;
+  }
+
+  // Responsive
+  @media (max-width: 575px) {
+    .register-card {
+      padding: 1.8rem 1.4rem;
+    }
+
+    h2.register-title {
+      font-size: 1.4rem;
+    }
+  }
+}
