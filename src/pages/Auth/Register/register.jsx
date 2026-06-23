@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Button, Col, Form } from "antd";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import "../../../config/global";
 import { useAuthContext } from "../../../context/Auth";
@@ -10,6 +10,8 @@ const initialState = { fullName: '', email: '', password: '', confirmPassword: '
 
 
 const Register = () => {
+
+  const navigate = useNavigate()
 
   const { isProcessing, setIsProcessing } = useAuthContext()
 
@@ -54,6 +56,7 @@ const Register = () => {
     users.push(user)
     localStorage.setItem("Users", JSON.stringify(users))
     window.toastify("A new user has been successfully registered", "success");
+    navigate('/auth/login')
 
     setTimeout(() => {
       setIsProcessing(false)

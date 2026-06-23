@@ -2,19 +2,19 @@ import { BrowserRouter } from 'react-router-dom'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
+import { ConfigProvider } from 'antd';
 import App from './App.jsx'
 
 import "bootstrap/dist/js/bootstrap.bundle.js";
-import { ConfigProvider } from 'antd';
-import AuthContext from './context/Auth.jsx';
+import AppProvider from './context/AppProvider.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ConfigProvider theme={{ token: { colorPrimary: '#1d3557' }, components: { Button: { controlOutlineWidth: 0 } } }}>
       <BrowserRouter>
-        <AuthContext>
+        <AppProvider>
           <App />
-        </AuthContext>
+        </AppProvider>
       </BrowserRouter>
     </ConfigProvider>
   </StrictMode>,

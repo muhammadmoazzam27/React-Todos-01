@@ -1,8 +1,11 @@
-const AppProvider = () => {
-  return (
-    <>
+import AuthContext from "./Auth"
 
-    </>
+const AppProvider = ({children}) => {
+  return (
+    
+    <AuthContext>
+      {children}
+    </AuthContext>
   )
 }
 

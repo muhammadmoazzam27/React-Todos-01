@@ -1,6 +1,6 @@
 const ScreenLoader = () => {
   return (
-    <div className="screen-loader"><span class="loader"></span></div>
+    <div className="screen-loader"><span className="loader"></span></div>
   )
 }
 

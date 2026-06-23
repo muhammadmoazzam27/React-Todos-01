@@ -1,12 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Space } from "antd";
+
+import { useAuthContext } from "../../context/Auth";
 
 
 
 export default function Navbar() {
 
-  const { isAuth, setIsAuth } = useState(false)
+  const { isAuth } = useAuthContext()
+  const { handleLogout } = useAuthContext()
 
 
   return (
@@ -44,7 +47,7 @@ export default function Navbar() {
                 :
                 <Space>
                   <Link className="btn btn-success btn-login" type="button" to='/dashboard/user' >Dashboard</Link>
-                  <button className="btn btn-danger" type="button">Logout</button>
+                  <button className="btn btn-danger" type="button" onClick={handleLogout}>Logout</button>
                 </Space>
             }
 

@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Button, Col, Form } from "antd";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import "../../../config/global";
 import { useAuthContext } from "../../../context/Auth";
@@ -11,7 +11,10 @@ const initialState = { email: '', password: '' }
 
 const Login = () => {
 
-  const { isProcessing, setIsProcessing } = useAuthContext()
+  const { isProcessing, setIsProcessing, isAppLoading, setIsAppLoading } = useAuthContext()
+  const { dispatch } = useAuthContext()
+
+  const navigate = useNavigate()
 
 
   const [state, setState] = useState(initialState)
@@ -37,11 +40,15 @@ const Login = () => {
     setIsProcessing(true)
 
     localStorage.setItem("user", JSON.stringify(user))
+    dispatch({ isAuth: true, user })
     window.toastify("Login successfull", "success");
+    setIsProcessing(false)
+    navigate("/")
+    setIsAppLoading(true)
 
     setTimeout(() => {
-      setIsProcessing(false)
-    }, 1000);
+      setIsAppLoading(false)
+    }, 300);
 
     console.log('user', user)
 
